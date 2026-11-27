@@ -1,0 +1,453 @@
+Version History
+
+07/29/2026 - v.4.2
+* Fixed Completely migrated the Microsoft API to a new, private API, improving compatibility and long-term reliability
+* Added Microsoft intelligent mailbox folder name translation, allowing automatic recognition of mailbox folders across different languages
+* Added proxy selection for Email View. Hold Shift while opening Email View to choose the proxy you want to use
+* Improved Microsoft authentication stability when connecting to email servers, resulting in a more reliable login process
+* Misc: Improvements, fixes, and optimizations
+
+06/04/2026 - v.4.1
+* Added language selection at first run
+* Added new languages: Arabian, Indian, Israeli, Vietnamese, and Korean
+* Added multi-language user manual (Manual.html)
+* Added the ability to download email attachments (Email View and Request) in Hotmail protocol
+* Added remaining time if it is the last day (plans)
+* Added pre-load Request on Start Checker if the Shift key is pressed (saves time if you use the same request)
+* Added batch checker: upload a folder with *.txt files with lines (drag & drop folder on UI or Start Checking without lines while pressing the Shift key)
+	The app checks one file at a time, and when finished, it restarts and automatically starts the next file until all files are checked
+	The minimum lines per file is 500 lines
+* Added command line support; usage: e.g.
+	C:\Users\fLaSh\Desktop\FMT\FMailer.exe -c=C:\Users\fLaSh\Desktop\Test.txt -p=imap;pop;ms -t=500 -r=yes -s=false
+	c=file, p=protocols, t=threads, r=pre load request, s=allow proxyless
+* Improved Email View for Hotmail
+* Improved multithreading in the Statistics module
+* Improved Email View: Hotmail folder maps (Vietnamese shits font compatible)
+* Improved IMAP AUTH (false positive in some corp domains)
+* Fixed bug that sometimes occurred when assigning the country in IMAP host
+* Fixed bug Whitelist method (Host Scan)
+* Fixed bug counting statistics in Search in Accounts
+* Fixed bug in Email View (trying to open and close too many windows at the same time could cause an error)
+* Fixed bug: Email View after download complete can show the wrong error message
+* Improved MS Auth (Microsoft now checks how many times a password has been attempted incorrectly and places the account in locked mode)
+* Misc: Improvements, fixes, and optimizations
+
+07/02/2026 - v.4.0
+* Added support for Yahoo IMAP (Yahoo may have 2FA or IMAP accounts disabled)
+* Improved Outlook validation due to some Microsoft changes
+* Improved IMAP folder map sorting and set icon folder based on name
+* Improved IMAP / POP validations (issues caused when SSL/TLS fails)
+* Improved POP3 Search
+* Improved C++ interface, and new HWID.exe (required for future versions)
+* Improved Numbers Format M,k
+* Improved Statistic in single protocol added missing row empty space
+* Improved UI; Main Menus and TextBox's ContextMenu's
+* Improved app startup speed
+* Improved subscription plan (server-side auth)
+* Internal improvements and code cleanup  (reduced the executable size by optimizing resources)
+* Fixed bug multi-threading: in SMTP and Hotmail processing, after long periods of checks, the number of threads can drop to almost 0
+* Fixed bug load server from database
+* Fixed bug exception HRESULT: 0x80070486 (GetObjectValue)
+* The project was migrated and compiled using Visual Studio 2026
+* Misc: Improvements, fixes, and optimizations
+
+26/11/2025 - v.3.9
+* Fixed parsing lines bugs
+* Fixed Export fmt format bug
+* Fixed some host validation bug
+* Fixed bug update database with host updated from host scan
+* Improved Sync Threads algorithm
+* Improved Microsoft Validation
+* Improved Microsoft Email View (Outlook client, full folder maps, search, filter by date, etc)
+* Improved Search Engine (practically all code reviewed and rebuilt for all protocols)
+* Improved HTTP proxy support with new option in settings: HTTP(S) Proxy Direct TLS
+* Improved HTTP proxy parsing
+* Improved Save/Load Profiles
+* Added Languages support: Brazilian, French, German and Spanish
+* Added new licensing system, subscription plans for 7, 14, 30, and 60 days (lifetime still available)
+* Misc: Improvements, fixes, and optimizations
+
+10/12/2025 - v.3.8
+* Added Checker Sync Connections; Adaptive Thread & TCP Connection Management (The application includes an intelligent concurrency-control
+  system that automatically adjusts the number of working threads based on real-time TCP connection usage. By monitoring all active
+  TCP links established by the process, the system dynamically scales the thread pool to fully utilize the connection slots allowed
+  by the proxy provider.When available capacity is detected, the application increases the number of active threads; 
+  when approaching the provider’s connection limit, it reduces concurrency to maintain compliance and avoid connection throttling or bans.
+  This adaptive mechanism ensures maximum throughput, stable performance, And optimal resource utilization under varying proxy constraints)
+* Added SMTP Validator HTML/PlainText
+* Added Export / Import as .fmt, works fast, you can drag & drop .fmt file in any UI to load
+* Added Proxy API URL; Pause worker If proxy load fails And Resume Next attempt successful
+* Added Some help's in some parts of the app
+* Added Accounts option to hide columns on Grid (righ click on collumn header)
+* Improved the UI Interface design
+* Improved multi-threading for more CPM and reduced CPU/RAM usage
+* Improved Requests profile size In Windows 10/Servers And resizing support
+* Improved Proxy Mix List parser; support more formats
+* Improved Servers.db for high speed
+* Improved HTTP Protocol proxy support for better compatibility (Microsoft Web)
+* Improve the file directory
+* Improve App starting up speed
+* Fixed save remaining bug
+* Fixed bug Multi-Password
+* Fixed Stop worker delay's
+* Fixed SMTP validation bugs
+* Fixed Checker + Requests; save keywords.txt to results dir
+* Fixed Proxy Rotation bug
+* Misc: Improvements, fixes, and optimizations
+
+20/11/2025 - v.3.7
+* Added Statistic Application Running Threads (good for analyzing whether worker threads are lost)
+* Added New Statistics: Removed DataGridView; added new custom control using Draw/Paint, like Mini View
+* Added New Status; Microsoft fake account detection
+* Added New Status/Algorithm; Time Exceeded (occurs when the retry limit * (timeout + 2)sec; exceeds the total limit)
+* Added Checker Autosave Remaining (min)
+* Added Checker SMTP Validator while validating SMTP
+* Added Request Parse tool; Parsing keywords (can parse older format easily: keyword_1; keyword_2; keyword_3; etc)
+* Fixed POP Accs that has no emails
+* Fixed dead threads that get stuck congesting traffic, resulting in low CPM during long check periods
+* Improved Microsoft Checker with the new MS modifications
+* Improved POP automatically detects the order of the indexes to get the most recent ones first (Email View and Search)
+* Improved Multi* Threading system; has been re* coded to operate at high performance for extended periods without thread loss
+* Improved Multi* Thread; Increased maximum threads to 4k
+* Improved Drag&Drop lines txt; works in any part of the UI
+* Improved Accs Hits; skips next accs with same email (ideal for combos multi* password)
+* Misc: Improvements, fixes, and optimizations
+
+11/11/2025 - v.3.6
+* Fixed bug Microsoft save country info when searching
+* Fixed bug creating folder on search using special chars
+* Fixed bug stopping Checker caused by HostDead
+* Fixed load combo with null chars (app skipped the line)
+* Fixed bug Pause button (click instead of checked state changed), affected Mini Windows too
+* Added IMAP new verification (IMAP Blocked and IMAP Disabled), statistics, and *.txt results
+* Added Chinese language
+* Improved Statistics with New Format:
+	-Search Request: Total hits | Emails downloaded
+	-Host Not Found: lines skipped | unique domains total
+	-Host Deads: lines skipped | unique domains total
+	-Muti-Password: hits : password total
+* Improved some WinForms sizes in Win10
+* Improved SMTP validation overwall
+* Improved optimized default settings for best performance
+* Improved performance removed assembly compression (for fast startup on low-spec PCs)
+* Misc: Improvements, fixes, and optimizations
+
+30/10/2025 - v.3.5
+* Several bugs caused in version 3.4 have been fixed (Checker/Search)
+* Improved Microsoft Performance overwall
+* Added Checker/Search Mini View, this mode frees up resources used by the UI, making the app lighter
+* Added Checker Multi-Password support
+* Added a new algorithm to consider Bad domains as 'Dead Hosts' (Settings)
+* Misc: Improvements, fixes, and optimizations
+
+24/10/2025 - v.3.4
+* Added a Checker Search Request at the same time while checking lines
+* Improved Microsoft Performance overwall
+* Improved Search: Added option to download attachments and delete email after download
+* Improved Search: Criterias support Sender+Subject, Sender+Body, Sender+Subject+Body 
+* Improved Email View: Various fixes and improvements
+* Improved Email Access for faster operation and minor bugs fixed
+* Improved: Search engine: All code rebuilt from scratch for high performance and low CPU usage
+* Misc: Settings, Added: 'Set the maximum number of threads..', 'Disable ProxyLess warning..' and 'Save results infos to lines..' 
+* Misc: Improvements, fixes, and optimizations
+
+15/10/2025 - v.3.3
+* Improved Exporting Tool with the ability to move up/down columns
+* Improved Statistic for Web Microsoft
+* Improved Checker speed (in especially for Web Microsoft)
+* Added New Email Access tool (StatusBar button) Or just press the F1 key
+* Added Web Microsoft Email View With the ability to search, date filter, delete and display each email the mailbox
+* Misc: Improved Splash
+* Misc: Removed settings delimiter char and minimum password length to make it simpler
+* Misc: Improvements, fixes, and optimizations
+
+10/10/2025 - v.3.2
+* Improved Checker Performanwe overwall
+* Improved Statistic (value per line)
+* Added Checker Number of attempts to ignore next Domain with 'Host Not Found' (Settings)
+* Added Search Results Faileds; easy delete dead accounts
+* Added Thread control in runtime to StatusBar
+* Added Close connection wait delay (Settings) for Checker SMTP/IMAP/POP
+* Fixed Bulk SMTP Sender, missing attachments
+* Fixed Microsoft Checks; now a new method (not 100% accurate, but very close)
+* Misc: Improvements, fixes, and optimizations
+
+02/10/2025 - v.3.1
+* Added Web Microsoft changed token update 6h
+* Added Web Microsoft Added Timeout/Retry
+* Added Checker 'Number of attempts to ignore next domain with HostNotFound'
+* Added Statistic SSL / TLS Ciphers count
+* Added Statistic Proxy Rate
+* Fixed Search with save to file with long keywords list
+* Fixed Email View bug email in PlainText
+* Improved Lines use file from path only saves lines added manually
+* Improved Checker Performance: Huge difference in CPU usage; now can run in any cheap VDS RDP (re-coded all code)
+* Misc SSL / TLS Ciphers cashe
+* Misc Cache for Ping
+* Misc: Improvements, fixes, and optimizations
+
+24/09/2025 - v.3.0
+* Updated databases (IMAP/POP) with more records and updated existing records
+* Removed Application: Performance Mode; no need anymore with new optimizations
+* Added Bulk Search; Auto-Download emails for IMAP/POP, like in Microsoft
+* Improved Stop Worker, faster
+* Improved Multi-Thread performance; incredible speed, CPM and low CPU usage
+* Misc: Improvements, fixes, and optimizations
+
+20/09/2025 - v.2.9
+* Improved Application: Performance Mode
+* Improved Web Microsoft: Replaced AcceTokens.xml with AccsTokens.db in SQLite to store Tokens and account info
+* Improved Web Microsoft CPU Usage
+* Improved Web Microsoft Bulk Search
+* Improved Web Microsoft Complete Token solution (get/refresh/update), useful to keep accounts working for a long time (refresh 24h, update 90 days)
+* Added Lines Tool; parsing filter only Web Microsoft lines
+* Added Web Microsoft save accounts info (Name, Phone, Birth, country) (See Settings)
+* Fixed Bug Reset Settings (save lines, if not checked)
+* Misc: Grid Accounts for Microsoft with real country (if enabled on Settings)
+* Misc: Improvements, fixes, and optimizations
+
+15/09/2025 - v.2.8
+* Added Application: Performance Mode: Auto (auto-detect PC specs and choose best method), Threads (High Performance), Virtual Threads (Low Spec)
+* Added Emails Search: Web Microsoft email search and download (private API)
+* Added Checker: Added Web Microsoft support
+* Improved Multi-Thread performance (even 'high performance' uses less CPU than preview versions)
+* Improved APP Close; API method
+* Improved Statistic; overall
+* Fixed Email View bug Deleting an Email after search
+* Fixed Bulk Email Sender; Adding Attachments caused error
+* Fixed bug; Drag&Drop Proxies (.txt) to Grid
+* Misc: Improvements, fixes, and optimizations
+
+04/09/2025 - v.2.7
+* Added New SMTP Sender; bulk send a distributed list of emails with multiple SMTPs, supporting multiple configuration types, BCC (Blind Carbon Copy), or a single email body using multiple emails in the EMS folder (.txt or html), as well as one or various attachments. 
+* Added New SMTP Validator; bulk send a test email to your address to validate the SMTP (check your email inbox to validate, then you can easily delete the bad ones)
+* Added UI, new icons, and Toggled Tree (optional in Settings On/Off)
+* Added Smart Thread Control; CPU in high usage lowers the maximum number of threads, and in low usage it returns to the value defined in the number of threads
+* Added Bulk Search Save results to RST folder (*.txt)
+* Improved UI; removed changes with mouse wheeling over ComboBox and NumericUpDown, due to unintentional changes
+* Improved UI; high-DPI (dots per inch) support, especially with Per-Monitor V2 (PMv2) DPI awareness, you will see a clean UI
+* Improved SMTP Sender; added wait delay each email sent
+* Improved Statistic; overall
+* Improved Gid Accounts Search; support multiple searches at once, using the separator ; (key_1;Key_2;etc)
+* Fixed bug; Starting or Stop Worker; could freeze the application
+* Fixed Email View bug; deliting an email after search
+* Misc: Improvements, fixes, and optimizations
+
+21/08/2025 - v.2.6
+* Added New Bulk Email Search (all new code); designed to work together with the new Email View; a true high speed; download the email's that you need only
+* Added New Email View; Keyboard Shortcuts: ESC=Back Email to Grid, Right=Move Next Page, Left=Move Previous Page, other for all windows ESC=Cancel close windows
+* Added New Email View; works like a Email client, enumerates all folders, and displays emails on a grid with page seteps (default 20, can be changed in Settings), supports Download Attachments, Download Email, Delete one or various, Searching, etc; all with friendly UI
+* Added Lines Tool, Toolbar Line button 'Lines Tool' top right, to parse, sort, shuffle and lines stats
+* Added gmx.* support
+* Improved Print Screen; press the (PrtSc) key to get a screenshot of the active windows
+* Improved Bulk Search with new dates criterias
+* Improved Bulk Search connection; extended Read Timeout +5 seconds more than TimeOut
+* Improved CPU and RAM usage
+* Improved UI DPI; fixed bad sizes in some high scales and low scales.
+* Improved Statistic; CPM and RTF and overall reporting
+* Improved Accounts Grid to work with more than 200k accounts faster
+* Misc: Improvements, fixes, and optimizations
+
+08/08/2025 - v.2.5
+* Added Chinese Language
+* Improved Email Search; timeouts control
+* Improved Email Search Results, keyword count [x] keyword
+* Improved Email Search Results; added menu 'Go To Accounts Grid'
+* Improved Multi-Thread performance
+* Improved Checking; low CPU usage
+* Improved Checking; added Protocol Order
+* Improved Proxy URL; added Order; Auto-delete dead proxy
+* Improved Statistic; CPM and RTF real progress (-invalids, - blacklist, etc)
+* Improved Statistic; added Proxy Errors
+* Improved Labels and CheckBoxes with Auto-AutoEllipsis and Auto-Tooltiptext (useful for translated languages)
+* Improved GeoIP; now first in based on email domain, if not found on server IP
+* Improved Accounts; to work with thousands of accounts smoothly (tested +80k)
+* Updated CHECKEDS to Accounts
+* Fixed Bug POP Inbox
+* Fixed Bug POP search
+* Misc: added Hook Hotkey PrtSc for Screen Shots
+* Misc: added windows move with mouse left click in controls
+* Misc: added Magnetic main windows
+* Misc: Improvements, fixes, and optimizations
+
+2/08/2025 - v.2.4
+* Improved Statistics, fully translated
+* Improved Email Search supports unlimited keywords
+* Improved Email Search Results, improved Form View emails
+* Added Emails Search, added option 'Save only one email per match'
+* Added settings; added option 'Save emails to file; convert HTML emails to plaintext.' Unchecked saves as HTML (if email has HTML Body)
+* Updated Checker order; IMAP, POP, SMTP
+* Misc: Improvements, fixes, and optimizations
+
+30/07/2025 - v.2.3
+* Improved Accounts Import, more faster
+* Improved Accounts Grid, faster search/grouping
+* Fixed Error when Worker stops
+* Fixed Yahoo checking
+* Misc: Improvements, fixes, and optimizations
+
+29/07/2025 - v.2.2
+* Added Bulk Search Emails saved (*.txt) View Form
+* Added Bulk Search Save Emails to RLS folder (PlainText)
+* Added Bulk Search POP support, with various configs
+* Added Save Results Simplified or extended (Settings)
+* Added Checker Save results to RST folder (*.txt)	
+* Added Checker Hits to Accounts optional
+* Added Save downloaded emails 's to EML folder (*.txt); and new toolbar button to 'Open Emails' and 'Open Folder Emails' on Bottom toolbar Accounts, for Open Mailbox or Mailbox Search
+* Added Checker Runtime Host Cache for fast process (to skip pings to validate host)
+* Added Settings Toast Notificaions On|Off\Simplified Statistics\Mute Beeps
+* Added Accounts Stats (Top 10 Contries, SMTP, IMAP and POP) (Accounts Toolbar button; top right)
+* Improved Proxy List, Drag&Drop, Append, Open File; optimized to work maximum 20k proxies each time, added loading progress
+* Improved Proxy API, faster parser; can load +1M IP's; added option Maximum IP's load; added option to turn off timer
+* Improved Dark theme
+* Improved CPU usage (lowered)
+* Improved SMTP IP Blacklist detection
+* Improved Statistics; with option to display  simplifieds or extended (Settings)
+* Improved Proxy Add Hostname support
+* Fixed Proxy Tester bug; reported true almost the times;
+* Updated Folders root; APP, EML, RST
+* Misc: Improvements, fixes, and optimizations
+
+15/07/2025 - v.2.1
+* Added Print Screen; press the PrintScreen (PrtSc) key to get a Windows screenshot
+* Improved Email list parser, with email validation
+* Improved BlackList Vectores
+* Improved Proxy Support, with SMTP/IMAP/POP tester
+* Improved Proxy Method, more easy to setup
+* Improved Darkmode, added ToggleButton's
+* Improved Statistics, more easy to understand
+* Improved some translations
+* Misc: Improvements, fixes, and optimizations
+
+10/07/2025 - v.2.0
+* Added Databases/Load vectors (two modes)
+* Added Databases/Add Server
+* Added Drag & Drop support for email lists and proxy lists
+* Added .NET native interface option (by default for Win Servers)
+* Added DNS caching in memory
+* Improved Databases IMAP/POP deleted invalid records
+* Improved Email Sender Form
+* Improved Remove Invalid/Duplicates, fast parse kk's
+* Improved Windows Server Support
+* Misc: Improvements, fixes, and optimizations
+
+05/07/2025 - v.1.9
+* Added Add Accs manually to Accounts
+* Added Tools/Email Server Find, to check email host from database or domain scanner
+* Added Databases/Setup more vectores, for host scanner
+* Added Settings/Disable Ping completely (use with caution) 
+* Fixed Proxy bug, by adding one at a time
+* Improved Checker speed by more than 50%
+* Improved Checker success rate by more than 30%
+* Improved Multi-Thread up to 1000 threads
+* Improved Checker SMTP/IMAP/POP, Re-Coded all process
+* Misc: Improvements, fixes, and optimizations
+
+30/06/2025 - v.1.8
+* Added IMAP Advanced Bulk Search with vairous criterias, with multi-thread up to 500
+* Added IMAP Populate mailbox name at open any mailbox
+* Added Auto download email's attachment's (Settings)
+* Added Statistics Estimated time left, Success rate, Progress and Remaining
+* Improved Email's view IMAP/POP
+* Improved Closing threads
+* Misc: Improvements, fixes, and optimizations
+
+23/06/2025 - v.1.7
+* Added SMTP Email Sender to distribution list, with Bcc option
+* Added IMAP/POP Email Delete (Right-Click on Email's)
+* Added IMAP/POP Email Clipboad (Right-Click on Email)
+* Improved Email's view IMAP/POP
+* Improved Close connections SMTP/IMAP/POP
+* Improved Dark Mode theme
+* Misc: changed app title to fLaSh Mailer Tool
+* Misc: updated some app pictures
+* Misc: Improvements, fixes, and optimizations
+
+19/06/2025 - v.1.6
+* Added SMTP Email Sender, supports Body in Plaintext or HTML, and attachments
+* Added IMAP/POP email view
+* Added Socks; Choose Countries
+* Added Settings/Checking Ignore Ping (for proxies/servers with the same IP)
+* Improved Check speed and a higher success ratio
+* Improved control of Timeouts
+* Fixed Bug Windows Servers controls size
+* Fixed Bug getting country name on Checked added
+* Misc: Improvements, fixes, and optimizations
+
+09/06/2025 - v.1.5
+* Added ErrLog.txt to the app path to catch errors
+* Added ability to search/insert/remove data from the database using SQL commands
+* Added big Database for SMTP, IMAP and POP
+* Added Database engine in SQLite
+* Improved Statistics with translation support
+* Improved Toolbars icons
+* Improved Reset/settings/database
+* Improved Checker
+* Misc: Improvements, fixes, and optimizations
+
+05/06/2025 - v.1.4
+* Added Cancel button to Tools Checker
+* Added Export Databases
+* Improved TreeView; new images with high resolution
+* Improved Splash form
+* Improved Import Accounts to Grid
+* Improved Scaling for large DPI monitores
+
+04/06/2025 - v.1.3
+* Added New Proxy Method: API URL
+* Added Whitelist, only check specific hosts by vectors (you must choose an option, whitelist or blacklist)
+* Added Toast Notifications
+* Added Import rows for Databases and Accounts with validation if already exist
+* Fixed Checker bug, stopping thread wrong message
+* Improved Proxy, work greats even with free ones
+* Improved Statistics with more information and more precise
+* Improved Read and Write Timeout
+
+02/06/2025 - v.1.2
+* Added Tools/Checker, SMTP Send Test Email
+* Added Tools/Checker, IMAP Email Search and view
+* Added Tools/Checker, Debug log
+* Added Accounts Grid filter by protocol {SMTP, IMAP, POP}
+* Added All changelog to Notepad
+* Fixed Checker bug on verify balcklist email
+* Improved Socks Checker, now use SMTP server to verify
+* Improved threading stop work
+* Improved Save/Load Settings
+
+31/05/2025 - v.1.1
+* Fixed bug POP Checker
+* Fixed bug not adding new host to database found while checking (thanks to Drag&Drop)
+* Improved threading delay's
+* Improved Checked Grid, faster search, and optimized for thousands of rows
+* Improved Splash loading
+* Added SMTP/POP 'HeloHostname' to custom name or random
+* Added Tools/Email Checker Log {Session or Connection}
+* Added License Name and Date to About
+
+29/05/2025 - v.1.0
+* Initial release
+
+
+*******************************************************
+				Keyboard Shortcuts
+*******************************************************
+Key		    Action
+*******************************************************
+******* Start Checking ********************************
+Shift          To load request in settings
+******* Main Window ***********************************
+F1         Open Email Access
+F2         Open Results Directory
+******* Email View ************************************
+Shift          Open Proxy Setup (Hold while open)
+Ctrl           Bypass folder names analyze (Hold while open)
+Esc            Back Email to Grid
+Right          Move Next Page
+Left		    Move Previous Page
+******* Gloabl Window *********************************
+Esc            Close Windows
+*******************************************************
+Shift  While Click 'Start Checker' Preload Request
+*******************************************************
+Alt  While Click 'Start Checker' Load Checker Files
+*******************************************************
